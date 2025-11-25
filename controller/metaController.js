@@ -1,6 +1,6 @@
 const Meta = require('../models/Meta');
 
-// Lista todas as metas
+// Lista todas as metas 
 exports.listarMetas = async (req, res) => {
   try {
     const metas = await Meta.findAll({ order: [['prazo', 'ASC']] });

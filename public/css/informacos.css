@@ -36,7 +36,7 @@ button {
     color: #020101;
 }
 
-/* Botões dentro das células */
+
 td button:nth-child(1) {
     background-color: #0298cf;
 }
@@ -87,8 +87,8 @@ th, td {
     padding: 10px 20px;
     word-break: break-word;
     overflow-wrap: anywhere;
-    text-align: center !important;       /* CENTRALIZA HORIZONTAL */
-    vertical-align: middle;               /* CENTRALIZA VERTICAL */
+    text-align: center !important;       
+    vertical-align: middle;               
     white-space: normal;
 }
 

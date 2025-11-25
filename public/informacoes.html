@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <title>Secretaria e Defesa Social</title>
+  <title>ranchoburger</title>
 </head>
 <body>
   <a href="prefeitura1.html"><button>Voltar</button></a>
@@ -24,11 +24,11 @@
       <table>
         <thead>
           <tr>
-            <th>Número</th>
-            <th>Ação</th>
-            <th>Prazo</th>
+            <th>Mesa</th>
+            <th>Pedido</th>
+            <th>Quantidade</th>
             <th>Nome</th>
-            <th>Responsável</th>
+            <th>Descrição</th>
             <th>Status</th>
             <th>Editar</th>
           </tr>
@@ -165,7 +165,7 @@
           prazo: inputs[1].value,
           executor: inputs[2].value,
           responsavel: inputs[3].value,
-          status: false  // Sempre "Pendente"
+          status: false  
         };
 
         await fetch("/api/metas", {
