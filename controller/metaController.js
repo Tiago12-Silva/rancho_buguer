@@ -1,49 +1,43 @@
 const Meta = require('../models/Meta');
 
-// Lista todas as metas 
-exports.listarMetas = async (req, res) => {
+exports.listarMetas = (req, res) => {
   try {
-    const metas = await Meta.findAll({ order: [['prazo', 'ASC']] });
-    res.json(metas); // <-- retorna JSON
+    const metas = Meta.listar();
+    res.json(metas);
   } catch (error) {
     console.error('Erro ao listar metas:', error);
     res.status(500).send('Erro ao buscar metas');
   }
 };
 
-// Renderiza o formulário de criação
-exports.exibirFormulario = (req, res) => {
-  res.render('formulario'); // Você precisa ter uma view chamada 'formulario'
-};
-
-// Cria uma nova meta
-exports.criarMeta = async (req, res) => {
+exports.criarMeta = (req, res) => {
   try {
     const { acao, prazo, executor, responsavel, status } = req.body;
-    const novaMeta = await Meta.create({
+
+    const nova = Meta.criar({
       acao,
       prazo,
       executor,
       responsavel,
       status: status === true || status === 'true'
     });
-    res.status(201).json(novaMeta); // <-- RESPOSTA JSON
+
+    res.status(201).json(nova);
   } catch (error) {
     console.error('Erro ao criar meta:', error);
     res.status(500).send('Erro ao criar meta');
   }
 };
 
-// Atualiza uma meta existente
-exports.atualizarMeta = async (req, res) => {
+exports.atualizarMeta = (req, res) => {
   try {
-    const { id } = req.params;
+    const id = req.params.id;
     const { acao, prazo, executor, responsavel, status } = req.body;
 
-    const meta = await Meta.findByPk(id);
-    if (!meta) return res.status(404).send('Meta não encontrada');
+    const existente = Meta.buscarPorId(id);
+    if (!existente) return res.status(404).send('Meta não encontrada');
 
-    await meta.update({
+    const atualizada = Meta.atualizar(id, {
       acao,
       prazo,
       executor,
@@ -51,22 +45,21 @@ exports.atualizarMeta = async (req, res) => {
       status: status === true || status === 'true'
     });
 
-    res.status(200).json(meta); // <-- RESPOSTA JSON
+    res.json(atualizada);
   } catch (error) {
     console.error('Erro ao atualizar meta:', error);
     res.status(500).send('Erro ao atualizar meta');
   }
 };
 
-// Deleta uma meta
-exports.deletarMeta = async (req, res) => {
+exports.deletarMeta = (req, res) => {
   try {
-    const { id } = req.params;
+    const id = req.params.id;
 
-    const meta = await Meta.findByPk(id);
-    if (!meta) return res.status(404).send('Meta não encontrada');
+    const existente = Meta.buscarPorId(id);
+    if (!existente) return res.status(404).send('Meta não encontrada');
 
-    await meta.destroy();
+    Meta.deletar(id);
     res.status(204).send();
   } catch (error) {
     console.error('Erro ao deletar meta:', error);

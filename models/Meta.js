@@ -1,15 +1,48 @@
-const { DataTypes } = require('sequelize'); // MANTER apenas esta
-const sequelize = require('../config/database');
+const db = require('../config/database');
 
-const Meta = sequelize.define('Meta', {
-  acao: { type: DataTypes.STRING, allowNull: false },
-  prazo: { type: DataTypes.STRING, allowNull: false },
-  executor: { type: DataTypes.STRING, allowNull: false },
-  responsavel: { type: DataTypes.STRING, allowNull: false },
-  status: { type: DataTypes.BOOLEAN, defaultValue: false }
-}, {
-  tableName: 'metas',
-  timestamps: false
-});
+module.exports = {
+  criar(meta) {
+    const stmt = db.prepare(`
+      INSERT INTO metas (acao, prazo, executor, responsavel, status)
+      VALUES (?, ?, ?, ?, ?)
+    `);
+    const info = stmt.run(
+      meta.acao,
+      meta.prazo,
+      meta.executor,
+      meta.responsavel,
+      meta.status ? 1 : 0
+    );
+    return { id: info.lastInsertRowid, ...meta };
+  },
 
-module.exports = Meta;
+  listar() {
+    return db.prepare(`SELECT * FROM metas ORDER BY prazo ASC`).all();
+  },
+
+  buscarPorId(id) {
+    return db.prepare(`SELECT * FROM metas WHERE id = ?`).get(id);
+  },
+
+  atualizar(id, dados) {
+    const stmt = db.prepare(`
+      UPDATE metas SET acao=?, prazo=?, executor=?, responsavel=?, status=?
+      WHERE id=?
+    `);
+
+    stmt.run(
+      dados.acao,
+      dados.prazo,
+      dados.executor,
+      dados.responsavel,
+      dados.status ? 1 : 0,
+      id
+    );
+
+    return this.buscarPorId(id);
+  },
+
+  deletar(id) {
+    return db.prepare(`DELETE FROM metas WHERE id=?`).run(id);
+  }
+};

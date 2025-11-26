@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/burguer-login.css">
+    <title>Cadastro - Rancho Burger</title>
+</head>
+<body>
+    <main class="container">
+        <form action="/api/usuarios" method="POST">
+            <h1>Cadastro</h1>
+            <div class="input-box">
+                <input type="text" name="nome" placeholder="Nome" required>
+            </div>
+            <div class="input-box">
+                <input type="email" name="email" placeholder="E-mail" required>
+            </div>
+            <div class="input-box" style="position: relative;">
+                <input type="password" name="senha" placeholder="Senha" required>
+                <button type="button" onclick="mostrarOcultarSenha()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">👁️</button>
+            </div>
+            <button type="submit">Cadastrar</button>
+            <p>Já tem conta? <a href="/">Login</a></p>
+        </form>
+    </main>
+
+    <script>
+        function mostrarOcultarSenha() {
+            const senhaInput = document.querySelector('input[name="senha"]');
+            senhaInput.type = senhaInput.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+</html>
